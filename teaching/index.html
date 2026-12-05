@@ -21,151 +21,24 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --paper: #EEEBE3;
-      --paper-raised: #F5F2EB;
-      --ink: #20211E;
-      --ink-soft: #4A4B46;
-      --ink-faint: #8A897F;
-      --pine: #1D4E4A;
-      --pine-deep: #163B38;
-      --clay: #B08A5A;
-      --hairline: rgba(32, 33, 30, 0.14);
-      --serif: 'EB Garamond', Georgia, serif;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      --gutter: clamp(1.5rem, 9vw, 140px);
-      --label-col: 200px;
-      --section-gap: 64px;
-    }
-
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-weight: 300;
-      font-size: 16px;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    ::selection { background: var(--pine); color: var(--paper); }
-
-    a { color: var(--pine); text-decoration: none; border-bottom: 1px solid var(--pine); padding-bottom: 1px; transition: color .2s, border-color .2s; }
-    a:hover { color: var(--pine-deep); border-bottom-color: var(--pine-deep); }
-
-    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; }
-
-    .page { max-width: 1440px; margin: 0 auto; padding: 60px var(--gutter) 120px; }
-
-    /* ---------- Masthead ---------- */
-    .masthead {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 40px;
-      padding-bottom: 18px; border-bottom: 1px solid var(--hairline); margin-bottom: 90px;
-    }
-    .wordmark { font-family: var(--serif); font-size: 20px; letter-spacing: 0.06em; border: 0; color: var(--ink); }
-    .masthead nav { display: flex; flex-wrap: wrap; gap: 26px; font-family: var(--serif); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
-    .masthead nav a { border: 0; color: var(--ink); }
-    .masthead nav a:hover, .wordmark:hover { color: var(--pine); }
-    .masthead nav a[aria-current] { color: var(--pine); }
-
-    /* ---------- Hero ---------- */
-    .hero { max-width: 900px; margin-bottom: 72px; }
-    .eyebrow {
-      font-family: var(--serif); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--pine); margin-bottom: 24px;
-    }
-    .hero h1 { font-size: clamp(2.4rem, 5.4vw, 65px); line-height: 1.06; margin-bottom: 32px; text-wrap: balance; }
-    .hero-lede { font-size: 20px; line-height: 1.6; max-width: 62ch; }
-
-    /* ---------- Sections ---------- */
-    .rule { height: 1px; border: 0; background: transparent; margin: 0; }
-    section { display: grid; grid-template-columns: var(--label-col) 1fr; gap: var(--section-gap); margin-bottom: var(--section-gap); }
-    .section-label {
-      font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--pine); margin-top: 4px;
-    }
-    .section-body { max-width: 900px; min-width: 0; }
-
-    /* ---------- Courses ---------- */
-    .courses { border-top: 1px solid var(--hairline); }
-    details { border-bottom: 1px solid var(--hairline); }
-    summary {
-      list-style: none; cursor: pointer; display: grid; grid-template-columns: 110px 1fr 24px; gap: 24px;
-      align-items: baseline; padding: 22px 0;
-    }
-    summary::-webkit-details-marker { display: none; }
-    summary:focus-visible { outline: 2px solid var(--pine); outline-offset: 4px; border-radius: 2px; }
-    .code { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); white-space: nowrap; }
-    .name { font-family: var(--serif); font-size: clamp(1.35rem, 2.6vw, 27px); line-height: 1.2; display: block; transition: color .2s; }
-    .meta { display: block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); margin-top: 6px; }
-    .toggle { font-family: var(--serif); font-size: 24px; line-height: 1; color: var(--pine); text-align: right; }
-    .toggle::before { content: "+"; }
-    details[open] .toggle::before { content: "\2212"; }
-    summary:hover .name, details[open] .name { color: var(--pine); }
-    .detail { padding: 0 48px 30px 134px; }
-    .detail p { color: var(--ink-soft); max-width: 68ch; margin-bottom: 14px; }
-    .detail h3 { font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--pine); margin: 26px 0 8px; }
-
-    table { width: 100%; border-collapse: collapse; }
-    td { padding: 11px 0; border-top: 1px solid var(--hairline); vertical-align: baseline; }
-    td.wk { width: 96px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); white-space: nowrap; padding-right: 20px; }
-    td.what { font-family: var(--serif); font-size: 18px; line-height: 1.35; }
-    td.what small { display: block; font-family: var(--sans); font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin-top: 2px; }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 1080px) {
-      :root { --label-col: 150px; --section-gap: 40px; }
-    }
-    @media (max-width: 760px) {
-      .page { padding: 36px var(--gutter) 72px; }
-      .masthead { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 56px; }
-      .masthead nav { gap: 18px; }
-      .hero { margin-bottom: 56px; }
-      .hero-lede { font-size: 18px; }
-      section { grid-template-columns: 1fr; gap: 20px; }
-      .rule { margin-bottom: 40px; }
-      summary { grid-template-columns: 1fr 24px; gap: 4px 16px; padding: 18px 0; }
-      .code { grid-column: 1 / -1; }
-      .detail { padding: 0 0 24px; }
-      td.wk { width: 76px; padding-right: 14px; }
-      td.what { font-size: 17px; }
-    }
-  </style>
+  <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
-  <div class="page">
+<nav class="bar" id="bar">
+  <a class="brand" href="/">Andres Arias</a>
+  <div class="links"><a href="/#about">About</a><a href="/#work">Work</a><a href="/#research">Research</a><a href="/#coaching">Coaching</a><a href="/#writing">Writing</a><a href="/#speaking">Speaking</a><a class="on" href="/teaching/" aria-current="page">Teaching</a></div>
+  <a class="btn solid sm" href="#contact">Contact</a>
+</nav>
+<header class="hero panel solo" id="top"><div class="wrap">
+  <p class="tag">Teaching</p>
+  <h1>What I <em>teach.</em></h1>
+  <p class="lede">I have taught at Florida International University's College of Business since 2021, across undergraduate, graduate and executive programs. Open a course to see what it covers.</p>
+</div></header>
 
-    <header class="masthead">
-      <a class="wordmark" href="/">Andres Arias</a>
-      <nav>
-        <a href="/#about">About</a>
-        <a href="/#work">Work</a>
-        <a href="/#research">Research</a>
-        <a href="/#coaching">Coaching</a>
-        <a href="/#writing">Writing</a>
-        <a href="/teaching/" aria-current="page">Teaching</a>
-        <a href="/#speaking">Speaking</a>
-        <a href="/#contact">Contact</a>
-      </nav>
-    </header>
-
-    <div class="hero">
-      <p class="eyebrow">Teaching</p>
-      <h1>What I teach.</h1>
-      <p class="hero-lede">I have taught at Florida International University's College of Business since 2021, across undergraduate, graduate and executive programs. Open a course to see what it covers.</p>
-    </div>
-
-    <hr class="rule">
-
-    <section id="graduate">
-      <p class="section-label">Graduate</p>
-      <div class="section-body">
+<section id="graduate" class="panel tint">
+      <div class="grid"><div class="chap"><span class="n">01</span><span class="t">Graduate</span></div><div class="body">
         <div class="courses">
           <details>
             <summary>
@@ -239,14 +112,12 @@
             </div>
           </details>
         </div>
-      </div>
-    </section>
+      </div></div></section>
 
-    <hr class="rule">
+    
 
-    <section id="undergraduate">
-      <p class="section-label">Undergraduate</p>
-      <div class="section-body">
+    <section id="undergraduate" class="panel plain">
+      <div class="grid"><div class="chap"><span class="n">02</span><span class="t">Undergraduate</span></div><div class="body">
         <div class="courses">
           <details>
             <summary>
@@ -332,14 +203,12 @@
             </div>
           </details>
         </div>
-      </div>
-    </section>
+      </div></div></section>
 
-    <hr class="rule">
+    
 
-    <section id="executive">
-      <p class="section-label">Executive education</p>
-      <div class="section-body">
+    <section id="executive" class="panel tint">
+      <div class="grid"><div class="chap"><span class="n">03</span><span class="t">Executive education</span></div><div class="body">
         <div class="courses">
           <details>
             <summary>
@@ -410,9 +279,27 @@
             </div>
           </details>
         </div>
-      </div>
-    </section>
+      </div></div></section>
 
-  </div>
+<footer id="contact"><div class="wrap">
+  <p class="tag">Contact</p><h2>Let's connect.</h2>
+  <div class="social"><!-- Icons: Font Awesome Free 7.3.1 by @fontawesome, CC BY 4.0 - https://fontawesome.com/license/free -->
+          <a href="https://linkedin.com/in/andresarias" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></svg>
+          </a>
+          <a href="https://www.x.com/andresarias" aria-label="X" title="X">
+            <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/andresarias" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+          </a>
+          <a href="https://distinctions.andresarias.com" aria-label="Distinctions" title="Distinctions">
+            <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M448 512L224 386.4 0 512 0 230.7 448 230.7 448 512zm0-336.2l-448 0 0-60.5 448 0 0 60.5zM448 0L448 60.5 0 60.5 0 0 448 0z"/></svg>
+          </a>
+          <a href="https://coaching.andresarias.com" aria-label="Coaching" title="Coaching">
+            <svg viewBox="0 0 576 512" aria-hidden="true"><path d="M64 64c0-17.7 14.3-32 32-32l352 0c70.7 0 128 57.3 128 128S518.7 288 448 288c0 53-43 96-96 96l-192 0c-53 0-96-43-96-96L64 64zm448 96c0-35.3-28.7-64-64-64l0 128c35.3 0 64-28.7 64-64zM64 448l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L64 512c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></svg>
+          </a>
+          <span class="place">Miami, Florida</span></div>
+</div></footer>
 </body>
 </html>
